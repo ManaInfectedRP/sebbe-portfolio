@@ -1,54 +1,31 @@
-const skills = [
-  'React',
-  'React Native',
-  'TypeScript',
-  'JavaScript',
-  'HTML / CSS',
-  'Tailwind CSS',
-  'Vite',
-  'Node.js',
-  'Express',
-  'FastAPI',
-  'Python',
-  'C#',
-  '.NET',
-  'REST APIs',
-  'WebRTC',
-  'SQL',
-  'PostgreSQL',
-  'MongoDB',
-  'Docker',
-  'Unity',
-  'PyTorch',
-  'AI / ML',
-  'Git',
+const skillGroups = [
+  { label: '.NET', items: ['C#', 'ASP.NET Core', 'Blazor', 'SignalR', 'EF Core', 'WPF / MVVM'] },
+  { label: 'Web & mobile', items: ['TypeScript', 'React', 'Next.js', 'React Native', 'Node.js', 'FastAPI'] },
+  { label: 'Data', items: ['SQL', 'PostgreSQL', 'Drizzle ORM', 'MongoDB', 'SQLite'] },
+  { label: 'AI / LLM', items: ['Anthropic API', 'OpenAI API', 'Structured Outputs', 'PyTorch', 'Whisper'] },
+  { label: 'Quality & ops', items: ['Vitest', 'pytest', 'End-to-end tests', 'Docker', 'Git', 'CI/CD'] },
 ];
 
 const experience = [
   {
-    period: '2026 - present',
+    period: 'Jun 2026 – present',
     role: 'Full-Stack Developer & CTO',
-    place: 'Vanirix',
+    place: 'Vanirix, early-stage startup',
   },
   {
-    period: '2026 - present',
+    period: '2026 – present',
     role: 'Co-Founder',
-    place: 'UnseenWorldsUnveiled.com',
+    place: 'Unseen Worlds Unveiled, indie game studio',
   },
   {
-    period: '2024, 2026',
-    role: 'Software Development Student (AI specialization)',
-    place: 'NBI/Handelsakademin, Halmstad',
-  },
-  {
-    period: '2026 - 2026',
-    role: '2nd LIA Full-Stack Developer',
+    period: 'Aug – Dec 2025 · Feb – May 2026',
+    role: 'Full-Stack Developer, LIA internship ×2',
     place: 'Podmanager.AI',
   },
   {
-    period: '2025, 2025',
-    role: 'Full-Stack Developer LIA Intern',
-    place: 'Podmanager.AI',
+    period: '2024 – 2026',
+    role: 'YH, Software Development with AI',
+    place: 'NBI/Handelsakademin, Halmstad · VG in every course',
   },
   {
     period: '2023',
@@ -56,10 +33,10 @@ const experience = [
     place: 'Enyroom AB, Halmstad',
   },
   {
-    period: '2019, 2020',
+    period: '2019 – 2020',
     role: 'Mechanic',
     place: 'Göstorps Nissan Bil AB, Laholm',
-  }
+  },
 ];
 
 export default function About() {
@@ -74,35 +51,45 @@ export default function About() {
         <div className="about__grid">
           <div className="about__text">
             <p>
-              I’m a full-stack developer and AI enthusiast based in Halmstad, Sweden.
-              I have a hands-on background in mechanics and warehouse work, which has given me a practical understanding of problem-solving and efficiency.
-              My passion for technology led me to pursue software development, where I specialize in building web applications and exploring the potential of AI.
-              I’m always eager to learn new technologies and take on challenges that push my skills further.
+              I'm a full-stack developer in Halmstad. In 2026 I completed a two-year
+              YH programme in Software Development with AI specialisation at
+              NBI/Handelsakademin, with the highest grade (VG) in every course, and
+              did two internship periods as a full-stack developer at Podmanager.AI.
             </p>
             <p>
-              Today I'm focused on full-stack development and AI.
-              I enjoy building real things people can use: SEO and analytics tools, video conferencing apps, REST APIs and AI experiments.
+              Most of what I build is end to end: data model, API, UI, tests and
+              deployment. At Vanirix, an early-stage startup where I'm Full-Stack
+              Developer and CTO, I built vanirix.com and lead Vanirix Orbital
+              Command, a platform with 25+ tools for SEO, analytics and BI on
+              Next.js, TypeScript, PostgreSQL and the Anthropic API.
             </p>
-
             <p>
-              In 2026 I joined Vanirix, a growth intelligence company, as Full-Stack Developer and CTO.
-              I built the public website vanirix.com and lead the development of Vanirix Orbital Command, a tools platform for SEO, analytics and business intelligence.
-              It offers more than 25 tools, including SEO Intelligence, Site Intelligence, BI Studio, Visitor Lab and Lead Intelligence, with team workspaces and role-based access.
-              It is built with Next.js, React, TypeScript, PostgreSQL with Drizzle and the Anthropic API.
+              Before software I worked as a mechanic and in a warehouse. That is where
+              my way of working comes from: find the root cause, fix it, and verify
+              that it actually works. It is also why my projects ship with tests.
             </p>
 
             <div className="about__skills">
-              <h3>Technical skills</h3>
-              <ul>
-                {skills.map((s) => (
-                  <li key={s}>{s}</li>
+              <h3>What I work with</h3>
+              <dl className="about__skill-groups">
+                {skillGroups.map((g) => (
+                  <div key={g.label}>
+                    <dt>{g.label}</dt>
+                    <dd>
+                      <ul>
+                        {g.items.map((s) => (
+                          <li key={s}>{s}</li>
+                        ))}
+                      </ul>
+                    </dd>
+                  </div>
                 ))}
-              </ul>
+              </dl>
             </div>
           </div>
 
           <aside className="about__timeline">
-            <h3>Experience</h3>
+            <h3>Experience &amp; education</h3>
             <ol>
               {experience.map((e) => (
                 <li key={`${e.period}-${e.place}`}>
@@ -112,6 +99,9 @@ export default function About() {
                 </li>
               ))}
             </ol>
+            <a href="/Sebastian_Larsson_CV.pdf" className="about__cv" download>
+              Download full CV (PDF)
+            </a>
           </aside>
         </div>
       </div>

@@ -1,10 +1,10 @@
+// Only names, roles and relations are published here. Reference contact
+// details are shared on request, so they are not shipped in the site bundle.
 export interface Reference {
   id: string;
   name: string;
   role: string;
   company: string;
-  email?: string;
-  phone?: string;
   relation: string;
 }
 
@@ -14,35 +14,27 @@ export const references: Reference[] = [
     name: 'Marcus Granberg',
     role: 'Manager',
     company: 'Podmanager.AI',
-    email: 'marcus.granberg@podmanager.ai',
-    phone: '076-100 04 71',
-    relation: 'Supervisor during LIA internship at Podmanager.AI',
+    relation: 'My supervisor during the LIA internship at Podmanager.AI.',
   },
   {
     id: 'antonio-prgomet',
     name: 'Antonio Prgomet',
     role: 'Teacher',
     company: 'NBI/Handelsakademin',
-    email: 'antonio.ek@hotmail.se',
-    phone: '',
-    relation: 'Teacher and mentor during software development with ai studies at NBI/Handelsakademin',
+    relation: 'Teacher and mentor during my Software Development with AI studies.',
   },
   {
     id: 'robert-ploski',
     name: 'Robert Ploski',
-    role: 'Thesis together & Class Mate',
+    role: 'Thesis partner & classmate',
     company: 'NBI/Handelsakademin',
-    email: 'robert.ploski90@gmail.com',
-    phone: '',
-    relation: 'Student colleague during software development with ai at NBI/Handelsakademin',
+    relation: 'Student colleague and thesis partner during Software Development with AI at NBI/Handelsakademin.',
   },
   {
     id: 'kristoffer-larsson',
     name: 'Kristoffer Larsson',
     role: 'Big Brother',
     company: 'N/A',
-    email: '',
-    phone: '',
-    relation: 'Older brother who can vouch for my character and work ethic',
+    relation: 'Older brother who can vouch for my character and work ethic.',
   },
 ];

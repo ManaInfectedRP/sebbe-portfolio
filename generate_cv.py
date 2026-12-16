@@ -113,7 +113,7 @@ def remove_table_borders(table):
 # ═══════════════════════════════════════════════════════════════════════════════
 #  HEADER, two-column table (text left, photo right)
 # ═══════════════════════════════════════════════════════════════════════════════
-PHOTO_PATH = os.path.join(HERE, "public", "me.jpg")
+PHOTO_PATH = os.path.join(HERE, "public", "portrait.jpg")
 
 header_tbl = doc.add_table(rows=1, cols=2)
 remove_table_borders(header_tbl)
@@ -318,6 +318,8 @@ references = [
      "marcus.granberg@podmanager.ai  ·  076-100 04 71"),
     ("Antonio Prgomet", "Teacher and mentor, NBI/Handelsakademin",
      "antonio.prgomet@nbi-handelsakademin.se"),
+    ("Robert Ploski", "Thesis partner and classmate, NBI/Handelsakademin",
+     "robert.ploski90@gmail.com"),
 ]
 
 for name, relation, contact in references:
@@ -341,4 +343,6 @@ with tempfile.TemporaryDirectory() as tmp:
     subprocess.run([SOFFICE, "--headless", "--convert-to", "pdf", "--outdir", tmp, docx_path],
                    check=True, capture_output=True)
     shutil.copy(os.path.join(tmp, "Sebastian_Larsson_CV.pdf"), output)
-print(f"Saved: {output}")
+# The portfolio serves the CV from public/ (Download CV buttons)
+shutil.copy(output, os.path.join(HERE, "public", "Sebastian_Larsson_CV.pdf"))
+print(f"Saved: {output} (and public/)")
