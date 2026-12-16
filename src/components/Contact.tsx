@@ -7,7 +7,7 @@ export default function Contact() {
     },
     {
       label: 'LinkedIn',
-      value: 'linkedin.com/in/sebastian-larsson',
+      value: 'linkedin.com/in/sebastian-larsson-b45803246',
       href: 'https://www.linkedin.com/in/sebastian-larsson-b45803246/',
     },
     {
@@ -21,17 +21,32 @@ export default function Contact() {
     <section id="contact" className="contact">
       <div className="container">
         <div className="section__head">
-          <h2 className="section__title">Let's build something together.</h2>
+          <span className="section__eyebrow">Contact</span>
+          <h2 className="section__title">Hiring a full-stack developer?</h2>
           <p className="section__lead">
-            Looking for an AI-focused developer for an LIA internship in 2026, or
-            just want to chat about a project? Reach out.
+            I'm open to full-time developer roles. Email is the fastest way to reach
+            me, and I'm happy to walk you through any of the projects above.
           </p>
+          <div className="contact__cta">
+            <a href="mailto:sebbelarsson9601@gmail.com" className="btn btn--primary">
+              Email me
+            </a>
+            <a href="/Sebastian_Larsson_CV.pdf" className="btn btn--ghost" download>
+              Download CV
+            </a>
+          </div>
         </div>
 
         <ul className="contact__list">
           {links.map((l) => (
             <li key={l.label}>
-              <a href={l.href} target="_blank" rel="noopener noreferrer">
+              <a
+                href={l.href}
+                {...(l.href.startsWith('http')
+                  ? { target: '_blank', rel: 'noopener noreferrer' }
+                  : {})}
+              >
+                <span className="contact__label">{l.label}</span>
                 <span className="contact__value">{l.value}</span>
                 <svg
                   width="18"

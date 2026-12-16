@@ -39,9 +39,9 @@ export default function References() {
       <div className="container">
         <div className="section__head">
           <span className="section__eyebrow">References</span>
-          <h2 className="section__title">People I've worked with.</h2>
+          <h2 className="section__title">People who can vouch for my work.</h2>
           <p className="section__lead">
-            Contact details available on request, reach out via email.
+            Contact details are shared on request. Email me and I will put you in touch.
           </p>
         </div>
 

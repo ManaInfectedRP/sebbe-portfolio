@@ -1,3 +1,10 @@
+const proof = [
+  { value: '25+', label: 'tools in Vanirix Orbital Command' },
+  { value: '95', label: 'automated tests in my .NET escape room platform' },
+  { value: '2', label: 'internship periods at Podmanager.AI' },
+  { value: 'VG', label: 'highest grade in every course, YH Software Dev & AI' },
+];
+
 export default function Hero() {
   return (
     <section id="top" className="hero">
@@ -5,35 +12,49 @@ export default function Hero() {
         <div className="hero__text">
           <p className="hero__eyebrow">Hi, I'm Sebastian Larsson</p>
           <h1 className="hero__title">
-            Full-Stack Developer<span className="hero__amp"> &amp; </span>
-            <span className="hero__accent">AI Enthusiast</span>
+            Full-Stack Developer
+            <span className="hero__accent"> building with .NET, React &amp; AI</span>
           </h1>
           <p className="hero__sub">
-            Active full-stack developer and AI enthusiast based in
-            Halmstad, Sweden. Looking for Work. I work with
-            React, C#, .NET, Python and modern AI tooling.
+            I design and ship complete, tested applications: data model, API, UI,
+            deployment and LLM features. Based in Halmstad, Sweden, and open to
+            full-time developer roles.
           </p>
           <div className="hero__cta">
             <a href="#projects" className="btn btn--primary">
-              View my work
+              See featured work
             </a>
-            <a href="#contact" className="btn btn--ghost">
-              Get in touch
+            <a href="/Sebastian_Larsson_CV.pdf" className="btn btn--ghost" download>
+              Download CV
             </a>
-          </div>
-          <div className="hero__meta">
-            <span>Based in Halmstad, SE</span>
-            <span aria-hidden="true">·</span>
-            <span>Open to Work</span>
+            <a href="#contact" className="btn btn--link">
+              Get in touch →
+            </a>
           </div>
         </div>
 
-        <div className="hero__portrait" aria-hidden="true">
+        <div className="hero__portrait">
           <div className="hero__portrait-frame">
-            <img src="/me.jpg" alt="" width="1200" height="1600" />
+            <img
+              src="/portrait.jpg"
+              alt="Portrait of Sebastian Larsson"
+              width="600"
+              height="800"
+            />
           </div>
-          <div className="hero__portrait-glow"></div>
+          <div className="hero__portrait-glow" aria-hidden="true"></div>
         </div>
+      </div>
+
+      <div className="container">
+        <ul className="hero__proof">
+          {proof.map((p) => (
+            <li key={p.label}>
+              <strong>{p.value}</strong>
+              <span>{p.label}</span>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

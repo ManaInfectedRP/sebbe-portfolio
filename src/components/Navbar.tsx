@@ -12,7 +12,7 @@ export default function Navbar() {
 
   const links = [
     { href: '#about', label: 'About' },
-    { href: '#projects', label: 'Projects' },
+    { href: '#projects', label: 'Work' },
     { href: '#references', label: 'References' },
     { href: '#contact', label: 'Contact' },
   ];
@@ -22,7 +22,7 @@ export default function Navbar() {
       <div className="container nav__inner">
         <a href="#top" className="nav__brand">
           <img
-            src="/me.jpg"
+            src="/avatar.jpg"
             alt="Sebastian Larsson"
             className="nav__logo"
             width="34"
@@ -50,9 +50,11 @@ export default function Navbar() {
             href="https://github.com/ManaInfectedRP"
             target="_blank"
             rel="noopener noreferrer"
-            className="nav__cta"
           >
             GitHub
+          </a>
+          <a href="/Sebastian_Larsson_CV.pdf" className="nav__cta" download>
+            Download CV
           </a>
         </nav>
       </div>

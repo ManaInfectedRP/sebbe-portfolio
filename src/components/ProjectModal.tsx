@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import type { Project } from '../data/projects';
+import { ProjectCover } from './Projects';
 
 interface Props {
   project: Project;
@@ -41,7 +42,7 @@ export default function ProjectModal({ project, onClose }: Props) {
         </button>
 
         <div className="modal__media">
-          <img src={project.image} alt={`${project.title} cover`} />
+          <ProjectCover project={project} />
         </div>
 
         <div className="modal__body">
@@ -58,10 +59,46 @@ export default function ProjectModal({ project, onClose }: Props) {
             <p className="modal__tagline">{project.tagline}</p>
           </div>
 
-          <p className="modal__desc">{project.description}</p>
+          {project.problem && (
+            <div className="modal__case">
+              <div>
+                <h3>The problem</h3>
+                <p>{project.problem}</p>
+              </div>
+              {project.role && (
+                <div>
+                  <h3>My role</h3>
+                  <p>{project.role}</p>
+                </div>
+              )}
+            </div>
+          )}
+
+          {project.decisions && (
+            <div className="modal__section">
+              <h3>Key decisions</h3>
+              <ul className="modal__list">
+                {project.decisions.map((d) => (
+                  <li key={d}>{d}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {project.outcome && (
+            <div className="modal__section">
+              <h3>Result</h3>
+              <p className="modal__outcome">{project.outcome}</p>
+            </div>
+          )}
 
           <div className="modal__section">
-            <h3>Highlights</h3>
+            <h3>{project.problem ? 'Overview' : 'About'}</h3>
+            <p className="modal__desc">{project.description}</p>
+          </div>
+
+          <div className="modal__section">
+            <h3>{project.problem ? 'Feature highlights' : 'Highlights'}</h3>
             <ul className="modal__list">
               {project.highlights.map((h) => (
                 <li key={h}>{h}</li>
