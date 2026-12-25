@@ -1429,6 +1429,15 @@ main > section {
   flex-wrap: wrap;
 }
 
+.footer__sponsor {
+  padding: 0.55rem 1rem;
+  font-size: 0.9rem;
+}
+
+.footer__sponsor svg {
+  color: #db61a2;
+}
+
 .footer__top {
   color: var(--text-dim);
   transition: color 0.15s ease;
