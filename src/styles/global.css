@@ -2,17 +2,19 @@
    Tokens
    ========================================================================== */
 :root {
-  --bg: #0b0d10;
-  --bg-elev: #11151a;
-  --bg-card: #151a21;
-  --border: #1f2731;
-  --border-strong: #2b3540;
-  --text: #e7ecf2;
-  --text-dim: #9aa6b3;
-  --text-muted: #6c7785;
-  --accent: #ff4f00;
-  --accent-soft: rgba(255, 79, 0, 0.12);
-  --accent-hover: #ff6a26;
+  /* Colour theme shared with NordCipher.se */
+  --bg: #0c0d0c;
+  --bg-elev: #131412;
+  --bg-card: #171816;
+  --border: #262724;
+  --border-strong: #3a3b37;
+  --text: #eeede7;
+  --text-dim: #b4b3ab;
+  --text-muted: #8f8e87;
+  --accent: #00ff9d;
+  --accent-ink: #04140d;
+  --accent-soft: rgba(0, 255, 157, 0.1);
+  --accent-hover: #5cffc0;
   --radius-sm: 8px;
   --radius: 14px;
   --radius-lg: 22px;
@@ -52,8 +54,8 @@ body {
   color: var(--text);
   background: var(--bg);
   background-image:
-    radial-gradient(1200px 600px at 90% -10%, rgba(255, 79, 0, 0.10), transparent 60%),
-    radial-gradient(900px 500px at -10% 10%, rgba(255, 79, 0, 0.06), transparent 60%);
+    radial-gradient(1200px 600px at 90% -10%, rgba(0, 255, 157, 0.07), transparent 60%),
+    radial-gradient(900px 500px at -10% 10%, rgba(0, 255, 157, 0.04), transparent 60%);
   background-attachment: fixed;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -90,6 +92,11 @@ h3,
 h4,
 p {
   margin: 0;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
 }
 
 :focus-visible {
@@ -166,7 +173,7 @@ main > section {
 
 .btn--primary {
   background: var(--accent);
-  color: #fff;
+  color: var(--accent-ink);
 }
 
 .btn--primary:hover {
@@ -192,13 +199,13 @@ main > section {
   top: 0;
   z-index: 50;
   backdrop-filter: blur(12px);
-  background: rgba(11, 13, 16, 0.7);
+  background: rgba(12, 13, 12, 0.7);
   border-bottom: 1px solid transparent;
   transition: background 0.2s ease, border-color 0.2s ease;
 }
 
 .nav--scrolled {
-  background: rgba(11, 13, 16, 0.92);
+  background: rgba(12, 13, 12, 0.92);
   border-bottom-color: var(--border);
 }
 
@@ -365,7 +372,7 @@ main > section {
   background: linear-gradient(
     180deg,
     transparent 55%,
-    rgba(11, 13, 16, 0.6) 100%
+    rgba(12, 13, 12, 0.6) 100%
   );
   pointer-events: none;
 }
@@ -386,8 +393,8 @@ main > section {
   inset: -10% -8% -8% -10%;
   z-index: 1;
   background:
-    radial-gradient(60% 50% at 30% 20%, rgba(255, 79, 0, 0.55), transparent 70%),
-    radial-gradient(60% 50% at 80% 80%, rgba(255, 174, 126, 0.35), transparent 70%);
+    radial-gradient(60% 50% at 30% 20%, rgba(0, 255, 157, 0.35), transparent 70%),
+    radial-gradient(60% 50% at 80% 80%, rgba(0, 200, 140, 0.22), transparent 70%);
   filter: blur(40px);
   opacity: 0.85;
   pointer-events: none;
@@ -432,7 +439,7 @@ main > section {
 }
 
 .hero__accent {
-  background: linear-gradient(120deg, var(--accent), #ffae7e);
+  background: linear-gradient(120deg, var(--accent), #9dffd6);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -745,7 +752,7 @@ main > section {
   padding: 0.3rem 0.7rem;
   border-radius: 99px;
   background: var(--accent-soft);
-  color: #ffb48f;
+  color: var(--accent);
   font-size: 0.8rem;
   font-weight: 600;
 }
@@ -786,8 +793,8 @@ main > section {
   padding: 1.5rem;
   text-align: left;
   background:
-    radial-gradient(80% 90% at 100% 0%, rgba(255, 79, 0, 0.28), transparent 60%),
-    linear-gradient(135deg, #151a21, #0f1318);
+    radial-gradient(80% 90% at 100% 0%, rgba(0, 255, 157, 0.18), transparent 60%),
+    linear-gradient(135deg, #171816, #0f100f);
 }
 
 .cover__title {
@@ -999,7 +1006,7 @@ main > section {
   position: fixed;
   inset: 0;
   z-index: 100;
-  background: rgba(5, 7, 10, 0.78);
+  background: rgba(6, 7, 6, 0.8);
   backdrop-filter: blur(8px);
   display: grid;
   place-items: center;
@@ -1051,6 +1058,7 @@ main > section {
 
 .modal__close:hover {
   background: var(--accent);
+  color: var(--accent-ink);
   transform: rotate(90deg);
 }
 
